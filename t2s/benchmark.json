@@ -1,0 +1,242 @@
+[
+  {
+    "id": "q01",
+    "tag": "single",
+    "question": "How many customers are there?",
+    "sql": "SELECT COUNT(*) FROM customers"
+  },
+  {
+    "id": "q02",
+    "tag": "single",
+    "question": "How many orders were placed online?",
+    "sql": "SELECT COUNT(*) FROM orders WHERE channel = 'online'"
+  },
+  {
+    "id": "q03",
+    "tag": "single",
+    "question": "List the cities where we have stores.",
+    "sql": "SELECT DISTINCT city FROM stores"
+  },
+  {
+    "id": "q04",
+    "tag": "single",
+    "question": "How many products are in each category?",
+    "sql": "SELECT category, COUNT(*) FROM products GROUP BY category"
+  },
+  {
+    "id": "q05",
+    "tag": "single",
+    "question": "What is the average list price of boots?",
+    "sql": "SELECT AVG(price) FROM products WHERE category = 'boots'"
+  },
+  {
+    "id": "q06",
+    "tag": "single",
+    "question": "What is the name of the product with the highest list price?",
+    "sql": "SELECT name FROM products ORDER BY price DESC LIMIT 1"
+  },
+  {
+    "id": "q07",
+    "tag": "single",
+    "question": "How many orders were returned?",
+    "sql": "SELECT COUNT(*) FROM orders WHERE status = 'returned'"
+  },
+  {
+    "id": "q08",
+    "tag": "single",
+    "question": "How many customers are in the loyal segment?",
+    "sql": "SELECT COUNT(*) FROM customers WHERE segment = 'loyal'"
+  },
+  {
+    "id": "q09",
+    "tag": "single",
+    "question": "How many orders were placed in March 2025?",
+    "sql": "SELECT COUNT(*) FROM orders WHERE order_date >= DATE '2025-03-01' AND order_date < DATE '2025-04-01'"
+  },
+  {
+    "id": "q10",
+    "tag": "single",
+    "question": "How many stores opened before 2015?",
+    "sql": "SELECT COUNT(*) FROM stores WHERE opened_year < 2015"
+  },
+  {
+    "id": "q11",
+    "tag": "single",
+    "question": "What are the names of the five most expensive hats, most expensive first?",
+    "sql": "SELECT name FROM products WHERE category = 'hats' ORDER BY price DESC LIMIT 5"
+  },
+  {
+    "id": "q12",
+    "tag": "single",
+    "question": "How many customers signed up in 2024?",
+    "sql": "SELECT COUNT(*) FROM customers WHERE signup_date >= DATE '2024-01-01' AND signup_date < DATE '2025-01-01'"
+  },
+  {
+    "id": "q13",
+    "tag": "single",
+    "question": "How many customers are there in each state?",
+    "sql": "SELECT state, COUNT(*) FROM customers GROUP BY state"
+  },
+  {
+    "id": "q14",
+    "tag": "single",
+    "question": "What fraction of orders were cancelled?",
+    "sql": "SELECT AVG(CASE WHEN status = 'cancelled' THEN 1.0 ELSE 0.0 END) FROM orders"
+  },
+  {
+    "id": "q15",
+    "tag": "single",
+    "question": "Which brands sell denim?",
+    "sql": "SELECT DISTINCT brand FROM products WHERE category = 'denim'"
+  },
+  {
+    "id": "q16",
+    "tag": "single",
+    "question": "How many orders are there for each channel and status?",
+    "sql": "SELECT channel, status, COUNT(*) FROM orders GROUP BY channel, status"
+  },
+  {
+    "id": "q17",
+    "tag": "single",
+    "question": "How many distinct customers have ordered online?",
+    "sql": "SELECT COUNT(DISTINCT customer_id) FROM orders WHERE channel = 'online'"
+  },
+  {
+    "id": "q18",
+    "tag": "single",
+    "question": "What is the average number of units per order?",
+    "sql": "SELECT SUM(quantity) * 1.0 / COUNT(DISTINCT order_id) FROM order_items"
+  },
+  {
+    "id": "q19",
+    "tag": "single",
+    "question": "In which month number were the most orders placed?",
+    "sql": "SELECT month(order_date) FROM orders GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1"
+  },
+  {
+    "id": "q20",
+    "tag": "single",
+    "question": "What is the return rate, returned orders divided by all orders, for each channel?",
+    "sql": "SELECT channel, AVG(CASE WHEN status = 'returned' THEN 1.0 ELSE 0.0 END) FROM orders GROUP BY channel"
+  },
+  {
+    "id": "q21",
+    "tag": "join",
+    "question": "What is the total revenue from completed orders?",
+    "sql": "SELECT SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed'"
+  },
+  {
+    "id": "q22",
+    "tag": "join",
+    "question": "What is the revenue from completed orders for each product category?",
+    "sql": "SELECT p.category, SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status = 'completed' GROUP BY p.category"
+  },
+  {
+    "id": "q23",
+    "tag": "join",
+    "question": "Which store city had the most orders?",
+    "sql": "SELECT s.city FROM orders o JOIN stores s ON s.store_id = o.store_id GROUP BY s.city ORDER BY COUNT(*) DESC LIMIT 1"
+  },
+  {
+    "id": "q24",
+    "tag": "join",
+    "question": "What is the total revenue from completed orders for each month number?",
+    "sql": "SELECT month(o.order_date), SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed' GROUP BY 1"
+  },
+  {
+    "id": "q25",
+    "tag": "join",
+    "question": "Which product category has the highest average discount?",
+    "sql": "SELECT p.category FROM order_items oi JOIN products p ON p.product_id = oi.product_id GROUP BY p.category ORDER BY AVG(oi.discount) DESC LIMIT 1"
+  },
+  {
+    "id": "q26",
+    "tag": "join",
+    "question": "How many units were sold for each brand?",
+    "sql": "SELECT p.brand, SUM(oi.quantity) FROM order_items oi JOIN products p ON p.product_id = oi.product_id GROUP BY p.brand"
+  },
+  {
+    "id": "q27",
+    "tag": "join",
+    "question": "How much completed-order revenue came from loyal customers?",
+    "sql": "SELECT SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id WHERE o.status = 'completed' AND c.segment = 'loyal'"
+  },
+  {
+    "id": "q28",
+    "tag": "join",
+    "question": "Customers from which state generated the most revenue on completed orders?",
+    "sql": "SELECT c.state FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id WHERE o.status = 'completed' GROUP BY c.state ORDER BY SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) DESC LIMIT 1"
+  },
+  {
+    "id": "q29",
+    "tag": "join",
+    "question": "What is the average revenue per completed order?",
+    "sql": "SELECT SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) / COUNT(DISTINCT o.order_id) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id WHERE o.status = 'completed'"
+  },
+  {
+    "id": "q30",
+    "tag": "join",
+    "question": "How many orders were fulfilled by stores in each city?",
+    "sql": "SELECT s.city, COUNT(*) FROM orders o JOIN stores s ON s.store_id = o.store_id GROUP BY s.city"
+  },
+  {
+    "id": "q31",
+    "tag": "join",
+    "question": "What is the name of the product that sold the most units?",
+    "sql": "SELECT p.name FROM order_items oi JOIN products p ON p.product_id = oi.product_id GROUP BY p.product_id, p.name ORDER BY SUM(oi.quantity) DESC LIMIT 1"
+  },
+  {
+    "id": "q32",
+    "tag": "join",
+    "question": "What is the completed-order revenue for each customer segment?",
+    "sql": "SELECT c.segment, SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN customers c ON c.customer_id = o.customer_id WHERE o.status = 'completed' GROUP BY c.segment"
+  },
+  {
+    "id": "q33",
+    "tag": "join",
+    "question": "How many online orders were fulfilled by stores in Indiana?",
+    "sql": "SELECT COUNT(*) FROM orders o JOIN stores s ON s.store_id = o.store_id WHERE o.channel = 'online' AND s.state = 'IN'"
+  },
+  {
+    "id": "q34",
+    "tag": "nested",
+    "question": "How many customers placed more than 10 orders?",
+    "sql": "SELECT COUNT(*) FROM (SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(*) > 10)"
+  },
+  {
+    "id": "q35",
+    "tag": "nested",
+    "question": "How many customers have never placed an order?",
+    "sql": "SELECT COUNT(*) FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)"
+  },
+  {
+    "id": "q36",
+    "tag": "nested",
+    "question": "How many orders contain more than 3 different products?",
+    "sql": "SELECT COUNT(*) FROM (SELECT order_id FROM order_items GROUP BY order_id HAVING COUNT(DISTINCT product_id) > 3)"
+  },
+  {
+    "id": "q37",
+    "tag": "nested",
+    "question": "How many products are priced above the average price of their own category?",
+    "sql": "SELECT COUNT(*) FROM products p WHERE p.price > (SELECT AVG(q.price) FROM products q WHERE q.category = p.category)"
+  },
+  {
+    "id": "q38",
+    "tag": "nested",
+    "question": "For each category, what is the name of its most expensive product?",
+    "sql": "SELECT category, name FROM (SELECT category, name, ROW_NUMBER() OVER (PARTITION BY category ORDER BY price DESC) AS r FROM products) WHERE r = 1"
+  },
+  {
+    "id": "q39",
+    "tag": "nested",
+    "question": "How many customers have ordered through both the store and online channels?",
+    "sql": "SELECT COUNT(*) FROM (SELECT customer_id FROM orders GROUP BY customer_id HAVING COUNT(DISTINCT channel) = 2)"
+  },
+  {
+    "id": "q40",
+    "tag": "nested",
+    "question": "What fraction of completed-order revenue comes from boots?",
+    "sql": "SELECT SUM(CASE WHEN p.category = 'boots' THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) / SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE o.status = 'completed'"
+  }
+]

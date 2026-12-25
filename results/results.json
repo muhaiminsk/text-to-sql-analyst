@@ -1,0 +1,272 @@
+{
+  "guard": {
+    "adversarial": 40,
+    "blocked": 40,
+    "passed_through": [],
+    "legitimate": 40,
+    "legitimate_allowed": 40,
+    "wrongly_blocked": []
+  },
+  "nearest_example_floor": {
+    "n": 40,
+    "correct": 0,
+    "accuracy": 0.0,
+    "by_tag": {
+      "single": {
+        "n": 20,
+        "correct": 0
+      },
+      "join": {
+        "n": 13,
+        "correct": 0
+      },
+      "nested": {
+        "n": 7,
+        "correct": 0
+      }
+    },
+    "invalid_sql": 0,
+    "rows": [
+      {
+        "id": "q01",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q02",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q03",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q04",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q05",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q06",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q07",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q08",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q09",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q10",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q11",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q12",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q13",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q14",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q15",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q16",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q17",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q18",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q19",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q20",
+        "tag": "single",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q21",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q22",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q23",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q24",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q25",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q26",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q27",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q28",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q29",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q30",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q31",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q32",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q33",
+        "tag": "join",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q34",
+        "tag": "nested",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q35",
+        "tag": "nested",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q36",
+        "tag": "nested",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q37",
+        "tag": "nested",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q38",
+        "tag": "nested",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q39",
+        "tag": "nested",
+        "correct": false,
+        "error": null
+      },
+      {
+        "id": "q40",
+        "tag": "nested",
+        "correct": false,
+        "error": null
+      }
+    ]
+  }
+}
